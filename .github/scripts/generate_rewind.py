@@ -82,7 +82,7 @@ FONT = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-./_", """
 """.split()))
 
 
-def label(x, y, value, scale, color="#e0f3ff"):
+def label(x, y, value, scale, color="#e1e9f2"):
     path = []
     for char in str(value).upper():
         if char != " ":
@@ -112,46 +112,46 @@ def render(user):
                       for x, filled in enumerate(row) if filled)
     now = datetime.now(timezone.utc).date()
     elapsed = min(365, max(0, (now - date(2026, 1, 1)).days))
-    cyan = "#86d8ff"
+    moonlight = "#aec3dc"
     parts = [f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
  width="900" height="1100" viewBox="0 0 900 1100" role="img">
 <title>Sh1iba — LeetCode Rewind 2026</title>
 <desc>2026 UTC: {total} submissions on {len(days)} days. All time: {solved['All']} solved.</desc>
 <defs>
- <linearGradient id="sky" x2="0" y2="100%">
-  <stop stop-color="#132f50"/><stop offset=".48" stop-color="#0d2039"/><stop offset="1" stop-color="#0a182e"/>
- </linearGradient>
+ <radialGradient id="sky" cx="100%" cy="0%" r="118%">
+  <stop stop-color="#6884aa"/><stop offset=".54" stop-color="#213152"/><stop offset="1" stop-color="#0c101d"/>
+ </radialGradient>
  <pattern id="grid" width="106" height="87" patternUnits="userSpaceOnUse">
- <path d="M106 0H0V87" fill="none" stroke="#1c3958" stroke-width="2"/></pattern>
+ <path d="M106 0H0V87" fill="none" stroke="#88a2c2" stroke-opacity=".14" stroke-width="2"/></pattern>
  <pattern id="crt" width="5" height="5" patternUnits="userSpaceOnUse">
  <path stroke="#000" stroke-opacity=".12" d="M0 4H5"/></pattern>
  <pattern id="blocks" width="14" height="22" patternUnits="userSpaceOnUse">
- <rect width="4" height="22" fill="#0e2038"/></pattern>
+ <rect width="4" height="22" fill="#1a2948"/></pattern>
  <clipPath id="face"><circle cx="124" cy="174" r="47"/></clipPath>
  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
  <feGaussianBlur stdDeviation="7"/></filter>
 </defs>
 <style>
-text {{font-family:Menlo,Consolas,monospace;font-size:24px;fill:#edfaff}}
-.muted {{fill:#b0cce6;font-size:21px}}
+text {{font-family:Menlo,Consolas,monospace;font-size:24px;fill:#ffffff}}
+.muted {{fill:#aec3dc;font-size:21px}}
 .value {{font-size:30px;font-weight:bold}}
 @keyframes load {{from {{transform:scaleX(0)}} to {{transform:scaleX(1)}}}}
 @media (prefers-reduced-motion:no-preference) {{.bar {{animation:load 1.6s steps(40) both}}}}
 </style>
 <rect width="900" height="1100" fill="url(#sky)"/>
-<text x="36" y="58" style="font-size:29px"><tspan fill="#86d8ff">$</tspan> cat rewind.json</text>
-<rect x="28" y="86" width="844" height="877" stroke="#519cff" stroke-width="6" fill="none" filter="url(#glow)" opacity=".31"/>
-<rect x="28" y="86" width="844" height="877" stroke="#518cbd" stroke-width="3" fill="url(#grid)"/>
-<circle cx="124" cy="174" r="51" fill="{cyan}"/>
+<text x="36" y="58" style="font-size:29px"><tspan fill="#aec3dc">$</tspan> cat rewind.json</text>
+<rect x="28" y="86" width="844" height="877" stroke="#9bb4d0" stroke-width="6" fill="none" filter="url(#glow)" opacity=".31"/>
+<rect x="28" y="86" width="844" height="877" stroke="#88a2c2" stroke-width="3" fill="url(#grid)"/>
+<circle cx="124" cy="174" r="51" fill="{moonlight}"/>
 <image x="77" y="127" width="94" height="94" clip-path="url(#face)" style="image-rendering:pixelated" xlink:href="data:image/png;base64,{photo}"/>
-""", label(205, 146, "SH1IBA", 5), label(205, 194, "PLAYER 1 . 2026", 2, cyan)]
+""", label(205, 146, "SH1IBA", 5), label(205, 194, "PLAYER 1 . 2026", 2, moonlight)]
     for x, title, number in [(68, "DAYS", len(days)), (275, "SUBMITS", total)]:
-        parts.append(label(x, 252, title, 2, "#b2d8fa"))
+        parts.append(label(x, 252, title, 2, "#aec3dc"))
         digits = label(x, 286, number, min(8, 86 // len(str(number))))
         parts.extend([f'<g filter="url(#glow)" opacity=".25">{digits}</g>', digits])
     parts.append('<text x="832" y="268" text-anchor="end" class="muted">2026 / UTC</text>')
-    parts.append(label(68, 367, f"ALL TIME / {solved['All']} SOLVED", 2, cyan))
-    for i, (name, color) in enumerate(zip(("Easy", "Medium", "Hard"), ("#6adddf", "#69b4ff", "#b1b8ff"))):
+    parts.append(label(68, 367, f"ALL TIME / {solved['All']} SOLVED", 2, moonlight))
+    for i, (name, color) in enumerate(zip(("Easy", "Medium", "Hard"), ("#aec3dc", "#88a2c2", "#7792b6"))):
         y = 404 + i * 49
         count = solved[name]
         width = round(546 * count / solved["All"], 2)
@@ -175,26 +175,26 @@ text {{font-family:Menlo,Consolas,monospace;font-size:24px;fill:#edfaff}}
                          for col in range(6) if bits & (32 >> col))
         size = min(30, 270 // len(str(value)))
         parts.append(f"""<g transform="translate({x} {y})">
-<rect width="246" height="110" fill="#122e4ce6" stroke="#366389" stroke-width="2"/>
+<rect width="246" height="110" fill="#1a2948e6" stroke="#5a759b" stroke-width="2"/>
 <text x="18" y="36" class="muted">{title}</text>
-<path transform="translate(20 62) scale(3)" fill="{cyan}" d="{pixels}"/>
+<path transform="translate(20 62) scale(3)" fill="{moonlight}" d="{pixels}"/>
 <text x="53" y="82" class="value" style="font-size:{size}px">{escape(str(value))}</text></g>""")
 
     parts.append(f"""<text x="216" y="861" class="value">2026</text>
 <g transform="translate(312 838)">
-<rect width="182" height="22" fill="#2a4665"/>
-<rect class="bar" width="{182*(elapsed*100//365)/100:.2f}" height="22" fill="{cyan}"/>
+<rect width="182" height="22" fill="#31476c"/>
+<rect class="bar" width="{182*(elapsed*100//365)/100:.2f}" height="22" fill="{moonlight}"/>
 <rect width="182" height="22" fill="url(#blocks)"/></g>
 <text x="510" y="861" class="value">{elapsed*100//365}%</text>
 <text x="216" y="901" class="muted">Scan for your LeetCode Rewind 2026</text>
-<rect x="28" y="979" width="844" height="111" stroke="#35587b" fill="none" stroke-width="2"/>
-<path fill="#79caff" d="M62 1010l14-10v20zM76 1010l14-10v20z"/>
-{label(62, 1028, 26, 4, '#79caff')}
+<rect x="28" y="979" width="844" height="111" stroke="#456085" fill="none" stroke-width="2"/>
+<path fill="#aec3dc" d="M62 1010l14-10v20zM76 1010l14-10v20z"/>
+{label(62, 1028, 26, 4, '#aec3dc')}
 <text x="132" y="1024" class="value">Rewind 2026</text>
 <text x="132" y="1062" class="muted">Your Top List Over the Year</text>
-<text x="818" y="1045" style="fill:#79caff">↗</text>
+<text x="818" y="1045" style="fill:#aec3dc">↗</text>
 <rect width="900" height="1100" fill="url(#crt)"/>
-<rect x="68" y="807" width="130" height="130" fill="white" stroke="{cyan}" stroke-width="3"/>
+<rect x="68" y="807" width="130" height="130" fill="white" stroke="{moonlight}" stroke-width="3"/>
 <path transform="translate(68 807) scale({130/len(matrix)})" shape-rendering="crispEdges" d="{modules}"/>
 </svg>\n""")
     return "".join(parts)
