@@ -69,14 +69,8 @@ I am currently studying at the National Research Nuclear University MEPhI.
 ### 🧩 LeetCode
 
 <p align="left">
-  <a href="https://leetcode.com/u/zafar_ibrogimov/">
-    <img src="https://leetcode-stats-six.vercel.app/api?username=zafar_ibrogimov&theme=dark" alt="LeetCode Stats Card" />
-  </a>
-</p>
-
-<p align="left">
   <a href="https://leetcode.com/rewind/2026/?source=zafar_ibrogimov&utm_source=rewind_26_share">
-    <img src="https://img.shields.io/badge/2026-My_LeetCode_Rewind-FFA116?style=for-the-badge&logo=leetcode&logoColor=FFA116&labelColor=22272e" alt="LeetCode Rewind 2026" />
+    <img src=".github/assets/leetcode_rewind.svg" width="420" alt="LeetCode Rewind 2026" />
   </a>
 </p>
 
@@ -85,7 +79,7 @@ I am currently studying at the National Research Nuclear University MEPhI.
 ### 🌀 Random Dev Quote
 
 <p align="center">
-  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=dark" alt="Random dev quote" />
+  <img src=".github/assets/dev_quote.svg" alt="Random dev quote" />
 </p>
 
 ---
