@@ -31,3 +31,18 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Update LeetCode Rewind 2026'
           git push
+      - name: Refresh dev quote daily or on manual runs
+        if: '${{ !cancelled() }}'
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == schedule && "$(date -u +%H)" -ge 6 ]]; then
+            exit 0
+          fi
+          python .github/scripts/generate_quote.py
+          git add .github/assets/dev_quote.svg
+          if git diff --cached --quiet -- .github/assets/dev_quote.svg; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh dev quote' -- .github/assets/dev_quote.svg
+          git push
