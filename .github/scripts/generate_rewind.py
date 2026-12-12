@@ -151,7 +151,7 @@ text {{font-family:Menlo,Consolas,monospace;font-size:24px;fill:#ffffff}}
         parts.extend([f'<g filter="url(#glow)" opacity=".25">{digits}</g>', digits])
     parts.append('<text x="832" y="268" text-anchor="end" class="muted">2026 / UTC</text>')
     parts.append(label(68, 367, f"ALL TIME / {solved['All']} SOLVED", 2, moonlight))
-    for i, (name, color) in enumerate(zip(("Easy", "Medium", "Hard"), ("#aec3dc", "#88a2c2", "#7792b6"))):
+    for i, (name, color) in enumerate(zip(("Easy", "Medium", "Hard"), ("#69dfbd", "#ffcb68", "#ff818b"))):
         y = 404 + i * 49
         count = solved[name]
         width = round(546 * count / solved["All"], 2)
