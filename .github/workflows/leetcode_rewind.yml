@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install Pillow==11.3.0
+      - run: python -m pip install Pillow==11.3.0 qrcode==8.2
       - run: python .github/scripts/generate_rewind.py
       - name: Publish changed card
         run: |
