@@ -28,34 +28,7 @@ def fetch():
     return payload["data"]
 
 
-# Five-bit rows, seven pixels high. Paths keep the lettering portable.
-FONT = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-./_", """
-0e11111f111111 1e11111e11111e 0f10101010100f 1e11111111111e
-1f10101e10101f 1f10101e101010 0f10101711110f 1111111f111111
-1f04040404041f 0702020212120c 11121418141211 1010101010101f
-111b1515111111 11191513111111 0e11111111110e 1e11111e101010
-0e11111115120d 1e11111e141211 0f10100e01011e 1f040404040404
-1111111111110e 11111111110a04 11111115151b11 11110a040a1111
-11110a04040404 1f01020408101f 0e11131519110e 040c040404040e
-0e11010204081f 1e01010e01011e 02060a121f0202 1f10101e01011e
-0e10101e11110e 1f010204080808 0e11110e11110e 0e11110f01010e
-0000001f000000 00000000000606 01010204081010 0000000000001f
-""".split()))
-
-
-def label(x, y, value, scale, color="#e1e9f2"):
-    path = []
-    for char in str(value).upper():
-        if char != " ":
-            for row, bits in enumerate(bytes.fromhex(FONT[char])):
-                for col in range(5):
-                    if bits & (16 >> col):
-                        path.append(f"M{x+col*scale} {y+row*scale}h{scale}v{scale}h-{scale}Z")
-        x += 6 * scale
-    return f'<path fill="{color}" d="{"".join(path)}"/>'
-
-
-LEVELS = {"Easy": "#69dfbd", "Medium": "#ffcb68", "Hard": "#ff818b"}
+LEVELS = {"Easy": "#8edbc8", "Medium": "#edc891", "Hard": "#e9a1ae"}
 
 
 def counts(rows):
@@ -76,43 +49,44 @@ def render(data):
 <title>zafar_ibrogimov — LeetCode, all time</title>
 <desc>{total} solved out of {available['All']}. Easy {solved['Easy']}, Medium {solved['Medium']}, Hard {solved['Hard']}.</desc>
 <defs>
- <radialGradient id="sky" cx="100%" cy="0%" r="115%">
-  <stop stop-color="#456085"/><stop offset=".54" stop-color="#213152"/><stop offset="1" stop-color="#0c101d"/>
+ <radialGradient id="sky" cx="92%" cy="0%" r="110%">
+  <stop stop-color="#293e60"/><stop offset=".6" stop-color="#17253d"/><stop offset="1" stop-color="#101a2d"/>
  </radialGradient>
- <pattern id="crt" width="5" height="5" patternUnits="userSpaceOnUse">
-  <path stroke="#000" stroke-opacity=".12" d="M0 4H5"/>
- </pattern>
+ <linearGradient id="edge" x2="1" y2="1">
+  <stop stop-color="#536888"/><stop offset="1" stop-color="#293953"/>
+ </linearGradient>
 </defs>
 <style>
-text {{font:26px monospace;fill:#aec3dc}}
-@keyframes reveal {{from {{stroke-dashoffset: 101}} to {{stroke-dashoffset: 0}}}}
-@media (prefers-reduced-motion:no-preference) {{.arc {{animation:reveal 1.2s ease-out}}}}
+text {{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:#f4f7fc;font-variant-numeric:tabular-nums}}
+.secondary {{fill:#afc0d8;font-size:26px}}
+@keyframes reveal {{from {{opacity:0}} to {{opacity:1}}}}
+@media (prefers-reduced-motion:no-preference) {{.progress {{animation:reveal 1s ease-out}}}}
 </style>
-<rect x="2" y="2" width="836" height="336" rx="22" fill="url(#sky)" stroke="#6884aa" stroke-width="3"/>
-<circle cx="168" cy="170" r="127" fill="none" stroke="#31476c" stroke-width="16"/>
-"""]
-    offset = 0
+<rect x="1" y="1" width="838" height="338" rx="36" fill="url(#sky)" stroke="url(#edge)" stroke-width="2"/>
+<g text-anchor="middle">
+ <text x="179" y="167" font-size="{min(76, 300//len(str(total)))}" font-weight="600">{total}</text>
+ <text x="179" y="214" class="secondary">Solved</text>
+</g>
+<path d="M367 125H788M367 215H788" stroke="#afc0d8" stroke-opacity=".16" stroke-width="1.5"/>"""]
+    # One third per difficulty. Each brighter segment shows solved / available.
     for i, (name, color) in enumerate(LEVELS.items()):
+        y = 80 + i * 90
         n = solved[name]
-        y = 52 + i * 95
+        length = 110 * n / available[name]
+        arc = (f'<circle cx="179" cy="170" r="123" pathLength="360" '
+               f'transform="rotate({-85 + i*120} 179 170)" fill="none" '
+               f'stroke="{color}" stroke-width="14" stroke-linecap="round"')
+        parts.append(f'{arc} stroke-opacity=".57" stroke-dasharray="110 360"/>')
         if n:
-            portion = 100 * n / total
-            length = portion - min(1.2, portion / 5)
-            parts.append(f'<circle class="arc" cx="168" cy="170" r="127" pathLength="100" '
-                         f'transform="rotate({offset * 3.6 - 90:.3f} 168 170)" fill="none" '
-                         f'stroke="{color}" stroke-width="16" stroke-dasharray="{length:.4f} 101"/>')
-            offset += portion
-        parts.extend([label(354, y, name, 4, color),
-                      f'<text x="796" y="{y+25}" text-anchor="end">'
-                      f'<tspan fill="white" font-weight="bold">{n}</tspan> / {available[name]}</text>',
-                      f'<rect x="354" y="{y+46}" width="442" height="10" rx="5" fill="#456085"/>',
-                      f'<rect x="354" y="{y+46}" width="{442*n/available[name]:.3f}" height="10" rx="3" fill="{color}"/>'])
-    scale = min(9, 28 // len(str(total)))
-    parts.extend([label(168 - (6*len(str(total))-1)*scale//2, 101, total, scale),
-                  f'<text x="168" y="201" text-anchor="middle">/ {available["All"]}</text>',
-                  label(116, 225, "Solved", 3, "#aec3dc"),
-                  '<rect width="840" height="340" rx="22" fill="url(#crt)"/></svg>'])
-    return "\n".join(parts) + "\n"
+            parts.append(f'{arc} class="progress" stroke-dasharray="{length:.4f} 360"/>')
+        parts.append(f"""<g transform="translate(0 {y})">
+ <circle cx="376" r="8" fill="{color}"/>
+ <text x="410" y="10" font-size="30" font-weight="500">{name}</text>
+ <text x="682" y="11" text-anchor="end" font-size="32" font-weight="600">{n}</text>
+ <text x="695" y="9" class="secondary">/</text>
+ <text x="789" y="9" text-anchor="end" class="secondary">{available[name]}</text>
+</g>""")
+    return "\n".join(parts + ["</svg>", ""])
 
 
 if __name__ == "__main__":

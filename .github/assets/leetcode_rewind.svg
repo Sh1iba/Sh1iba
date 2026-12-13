@@ -2,36 +2,49 @@
 <title>zafar_ibrogimov — LeetCode, all time</title>
 <desc>45 solved out of 4142. Easy 38, Medium 7, Hard 0.</desc>
 <defs>
- <radialGradient id="sky" cx="100%" cy="0%" r="115%">
-  <stop stop-color="#456085"/><stop offset=".54" stop-color="#213152"/><stop offset="1" stop-color="#0c101d"/>
+ <radialGradient id="sky" cx="92%" cy="0%" r="110%">
+  <stop stop-color="#293e60"/><stop offset=".6" stop-color="#17253d"/><stop offset="1" stop-color="#101a2d"/>
  </radialGradient>
- <pattern id="crt" width="5" height="5" patternUnits="userSpaceOnUse">
-  <path stroke="#000" stroke-opacity=".12" d="M0 4H5"/>
- </pattern>
+ <linearGradient id="edge" x2="1" y2="1">
+  <stop stop-color="#536888"/><stop offset="1" stop-color="#293953"/>
+ </linearGradient>
 </defs>
 <style>
-text {font:26px monospace;fill:#aec3dc}
-@keyframes reveal {from {stroke-dashoffset: 101} to {stroke-dashoffset: 0}}
-@media (prefers-reduced-motion:no-preference) {.arc {animation:reveal 1.2s ease-out}}
+text {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:#f4f7fc;font-variant-numeric:tabular-nums}
+.secondary {fill:#afc0d8;font-size:26px}
+@keyframes reveal {from {opacity:0} to {opacity:1}}
+@media (prefers-reduced-motion:no-preference) {.progress {animation:reveal 1s ease-out}}
 </style>
-<rect x="2" y="2" width="836" height="336" rx="22" fill="url(#sky)" stroke="#6884aa" stroke-width="3"/>
-<circle cx="168" cy="170" r="127" fill="none" stroke="#31476c" stroke-width="16"/>
-
-<circle class="arc" cx="168" cy="170" r="127" pathLength="100" transform="rotate(-90.000 168 170)" fill="none" stroke="#69dfbd" stroke-width="16" stroke-dasharray="83.2444 101"/>
-<path fill="#69dfbd" d="M354 52h4v4h-4ZM358 52h4v4h-4ZM362 52h4v4h-4ZM366 52h4v4h-4ZM370 52h4v4h-4ZM354 56h4v4h-4ZM354 60h4v4h-4ZM354 64h4v4h-4ZM358 64h4v4h-4ZM362 64h4v4h-4ZM366 64h4v4h-4ZM354 68h4v4h-4ZM354 72h4v4h-4ZM354 76h4v4h-4ZM358 76h4v4h-4ZM362 76h4v4h-4ZM366 76h4v4h-4ZM370 76h4v4h-4ZM382 52h4v4h-4ZM386 52h4v4h-4ZM390 52h4v4h-4ZM378 56h4v4h-4ZM394 56h4v4h-4ZM378 60h4v4h-4ZM394 60h4v4h-4ZM378 64h4v4h-4ZM382 64h4v4h-4ZM386 64h4v4h-4ZM390 64h4v4h-4ZM394 64h4v4h-4ZM378 68h4v4h-4ZM394 68h4v4h-4ZM378 72h4v4h-4ZM394 72h4v4h-4ZM378 76h4v4h-4ZM394 76h4v4h-4ZM406 52h4v4h-4ZM410 52h4v4h-4ZM414 52h4v4h-4ZM418 52h4v4h-4ZM402 56h4v4h-4ZM402 60h4v4h-4ZM406 64h4v4h-4ZM410 64h4v4h-4ZM414 64h4v4h-4ZM418 68h4v4h-4ZM418 72h4v4h-4ZM402 76h4v4h-4ZM406 76h4v4h-4ZM410 76h4v4h-4ZM414 76h4v4h-4ZM426 52h4v4h-4ZM442 52h4v4h-4ZM426 56h4v4h-4ZM442 56h4v4h-4ZM430 60h4v4h-4ZM438 60h4v4h-4ZM434 64h4v4h-4ZM434 68h4v4h-4ZM434 72h4v4h-4ZM434 76h4v4h-4Z"/>
-<text x="796" y="77" text-anchor="end"><tspan fill="white" font-weight="bold">38</tspan> / 980</text>
-<rect x="354" y="98" width="442" height="10" rx="5" fill="#456085"/>
-<rect x="354" y="98" width="17.139" height="10" rx="3" fill="#69dfbd"/>
-<circle class="arc" cx="168" cy="170" r="127" pathLength="100" transform="rotate(214.000 168 170)" fill="none" stroke="#ffcb68" stroke-width="16" stroke-dasharray="14.3556 101"/>
-<path fill="#ffcb68" d="M354 147h4v4h-4ZM370 147h4v4h-4ZM354 151h4v4h-4ZM358 151h4v4h-4ZM366 151h4v4h-4ZM370 151h4v4h-4ZM354 155h4v4h-4ZM362 155h4v4h-4ZM370 155h4v4h-4ZM354 159h4v4h-4ZM362 159h4v4h-4ZM370 159h4v4h-4ZM354 163h4v4h-4ZM370 163h4v4h-4ZM354 167h4v4h-4ZM370 167h4v4h-4ZM354 171h4v4h-4ZM370 171h4v4h-4ZM378 147h4v4h-4ZM382 147h4v4h-4ZM386 147h4v4h-4ZM390 147h4v4h-4ZM394 147h4v4h-4ZM378 151h4v4h-4ZM378 155h4v4h-4ZM378 159h4v4h-4ZM382 159h4v4h-4ZM386 159h4v4h-4ZM390 159h4v4h-4ZM378 163h4v4h-4ZM378 167h4v4h-4ZM378 171h4v4h-4ZM382 171h4v4h-4ZM386 171h4v4h-4ZM390 171h4v4h-4ZM394 171h4v4h-4ZM402 147h4v4h-4ZM406 147h4v4h-4ZM410 147h4v4h-4ZM414 147h4v4h-4ZM402 151h4v4h-4ZM418 151h4v4h-4ZM402 155h4v4h-4ZM418 155h4v4h-4ZM402 159h4v4h-4ZM418 159h4v4h-4ZM402 163h4v4h-4ZM418 163h4v4h-4ZM402 167h4v4h-4ZM418 167h4v4h-4ZM402 171h4v4h-4ZM406 171h4v4h-4ZM410 171h4v4h-4ZM414 171h4v4h-4ZM426 147h4v4h-4ZM430 147h4v4h-4ZM434 147h4v4h-4ZM438 147h4v4h-4ZM442 147h4v4h-4ZM434 151h4v4h-4ZM434 155h4v4h-4ZM434 159h4v4h-4ZM434 163h4v4h-4ZM434 167h4v4h-4ZM426 171h4v4h-4ZM430 171h4v4h-4ZM434 171h4v4h-4ZM438 171h4v4h-4ZM442 171h4v4h-4ZM450 147h4v4h-4ZM466 147h4v4h-4ZM450 151h4v4h-4ZM466 151h4v4h-4ZM450 155h4v4h-4ZM466 155h4v4h-4ZM450 159h4v4h-4ZM466 159h4v4h-4ZM450 163h4v4h-4ZM466 163h4v4h-4ZM450 167h4v4h-4ZM466 167h4v4h-4ZM454 171h4v4h-4ZM458 171h4v4h-4ZM462 171h4v4h-4ZM474 147h4v4h-4ZM490 147h4v4h-4ZM474 151h4v4h-4ZM478 151h4v4h-4ZM486 151h4v4h-4ZM490 151h4v4h-4ZM474 155h4v4h-4ZM482 155h4v4h-4ZM490 155h4v4h-4ZM474 159h4v4h-4ZM482 159h4v4h-4ZM490 159h4v4h-4ZM474 163h4v4h-4ZM490 163h4v4h-4ZM474 167h4v4h-4ZM490 167h4v4h-4ZM474 171h4v4h-4ZM490 171h4v4h-4Z"/>
-<text x="796" y="172" text-anchor="end"><tspan fill="white" font-weight="bold">7</tspan> / 2162</text>
-<rect x="354" y="193" width="442" height="10" rx="5" fill="#456085"/>
-<rect x="354" y="193" width="1.431" height="10" rx="3" fill="#ffcb68"/>
-<path fill="#ff818b" d="M354 242h4v4h-4ZM370 242h4v4h-4ZM354 246h4v4h-4ZM370 246h4v4h-4ZM354 250h4v4h-4ZM370 250h4v4h-4ZM354 254h4v4h-4ZM358 254h4v4h-4ZM362 254h4v4h-4ZM366 254h4v4h-4ZM370 254h4v4h-4ZM354 258h4v4h-4ZM370 258h4v4h-4ZM354 262h4v4h-4ZM370 262h4v4h-4ZM354 266h4v4h-4ZM370 266h4v4h-4ZM382 242h4v4h-4ZM386 242h4v4h-4ZM390 242h4v4h-4ZM378 246h4v4h-4ZM394 246h4v4h-4ZM378 250h4v4h-4ZM394 250h4v4h-4ZM378 254h4v4h-4ZM382 254h4v4h-4ZM386 254h4v4h-4ZM390 254h4v4h-4ZM394 254h4v4h-4ZM378 258h4v4h-4ZM394 258h4v4h-4ZM378 262h4v4h-4ZM394 262h4v4h-4ZM378 266h4v4h-4ZM394 266h4v4h-4ZM402 242h4v4h-4ZM406 242h4v4h-4ZM410 242h4v4h-4ZM414 242h4v4h-4ZM402 246h4v4h-4ZM418 246h4v4h-4ZM402 250h4v4h-4ZM418 250h4v4h-4ZM402 254h4v4h-4ZM406 254h4v4h-4ZM410 254h4v4h-4ZM414 254h4v4h-4ZM402 258h4v4h-4ZM410 258h4v4h-4ZM402 262h4v4h-4ZM414 262h4v4h-4ZM402 266h4v4h-4ZM418 266h4v4h-4ZM426 242h4v4h-4ZM430 242h4v4h-4ZM434 242h4v4h-4ZM438 242h4v4h-4ZM426 246h4v4h-4ZM442 246h4v4h-4ZM426 250h4v4h-4ZM442 250h4v4h-4ZM426 254h4v4h-4ZM442 254h4v4h-4ZM426 258h4v4h-4ZM442 258h4v4h-4ZM426 262h4v4h-4ZM442 262h4v4h-4ZM426 266h4v4h-4ZM430 266h4v4h-4ZM434 266h4v4h-4ZM438 266h4v4h-4Z"/>
-<text x="796" y="267" text-anchor="end"><tspan fill="white" font-weight="bold">0</tspan> / 1000</text>
-<rect x="354" y="288" width="442" height="10" rx="5" fill="#456085"/>
-<rect x="354" y="288" width="0.000" height="10" rx="3" fill="#ff818b"/>
-<path fill="#e1e9f2" d="M146 101h9v9h-9ZM137 110h9v9h-9ZM146 110h9v9h-9ZM128 119h9v9h-9ZM146 119h9v9h-9ZM119 128h9v9h-9ZM146 128h9v9h-9ZM119 137h9v9h-9ZM128 137h9v9h-9ZM137 137h9v9h-9ZM146 137h9v9h-9ZM155 137h9v9h-9ZM146 146h9v9h-9ZM146 155h9v9h-9ZM173 101h9v9h-9ZM182 101h9v9h-9ZM191 101h9v9h-9ZM200 101h9v9h-9ZM209 101h9v9h-9ZM173 110h9v9h-9ZM173 119h9v9h-9ZM173 128h9v9h-9ZM182 128h9v9h-9ZM191 128h9v9h-9ZM200 128h9v9h-9ZM209 137h9v9h-9ZM209 146h9v9h-9ZM173 155h9v9h-9ZM182 155h9v9h-9ZM191 155h9v9h-9ZM200 155h9v9h-9Z"/>
-<text x="168" y="201" text-anchor="middle">/ 4142</text>
-<path fill="#aec3dc" d="M119 225h3v3h-3ZM122 225h3v3h-3ZM125 225h3v3h-3ZM128 225h3v3h-3ZM116 228h3v3h-3ZM116 231h3v3h-3ZM119 234h3v3h-3ZM122 234h3v3h-3ZM125 234h3v3h-3ZM128 237h3v3h-3ZM128 240h3v3h-3ZM116 243h3v3h-3ZM119 243h3v3h-3ZM122 243h3v3h-3ZM125 243h3v3h-3ZM137 225h3v3h-3ZM140 225h3v3h-3ZM143 225h3v3h-3ZM134 228h3v3h-3ZM146 228h3v3h-3ZM134 231h3v3h-3ZM146 231h3v3h-3ZM134 234h3v3h-3ZM146 234h3v3h-3ZM134 237h3v3h-3ZM146 237h3v3h-3ZM134 240h3v3h-3ZM146 240h3v3h-3ZM137 243h3v3h-3ZM140 243h3v3h-3ZM143 243h3v3h-3ZM152 225h3v3h-3ZM152 228h3v3h-3ZM152 231h3v3h-3ZM152 234h3v3h-3ZM152 237h3v3h-3ZM152 240h3v3h-3ZM152 243h3v3h-3ZM155 243h3v3h-3ZM158 243h3v3h-3ZM161 243h3v3h-3ZM164 243h3v3h-3ZM170 225h3v3h-3ZM182 225h3v3h-3ZM170 228h3v3h-3ZM182 228h3v3h-3ZM170 231h3v3h-3ZM182 231h3v3h-3ZM170 234h3v3h-3ZM182 234h3v3h-3ZM170 237h3v3h-3ZM182 237h3v3h-3ZM173 240h3v3h-3ZM179 240h3v3h-3ZM176 243h3v3h-3ZM188 225h3v3h-3ZM191 225h3v3h-3ZM194 225h3v3h-3ZM197 225h3v3h-3ZM200 225h3v3h-3ZM188 228h3v3h-3ZM188 231h3v3h-3ZM188 234h3v3h-3ZM191 234h3v3h-3ZM194 234h3v3h-3ZM197 234h3v3h-3ZM188 237h3v3h-3ZM188 240h3v3h-3ZM188 243h3v3h-3ZM191 243h3v3h-3ZM194 243h3v3h-3ZM197 243h3v3h-3ZM200 243h3v3h-3ZM206 225h3v3h-3ZM209 225h3v3h-3ZM212 225h3v3h-3ZM215 225h3v3h-3ZM206 228h3v3h-3ZM218 228h3v3h-3ZM206 231h3v3h-3ZM218 231h3v3h-3ZM206 234h3v3h-3ZM218 234h3v3h-3ZM206 237h3v3h-3ZM218 237h3v3h-3ZM206 240h3v3h-3ZM218 240h3v3h-3ZM206 243h3v3h-3ZM209 243h3v3h-3ZM212 243h3v3h-3ZM215 243h3v3h-3Z"/>
-<rect width="840" height="340" rx="22" fill="url(#crt)"/></svg>
+<rect x="1" y="1" width="838" height="338" rx="36" fill="url(#sky)" stroke="url(#edge)" stroke-width="2"/>
+<g text-anchor="middle">
+ <text x="179" y="167" font-size="76" font-weight="600">45</text>
+ <text x="179" y="214" class="secondary">Solved</text>
+</g>
+<path d="M367 125H788M367 215H788" stroke="#afc0d8" stroke-opacity=".16" stroke-width="1.5"/>
+<circle cx="179" cy="170" r="123" pathLength="360" transform="rotate(-85 179 170)" fill="none" stroke="#8edbc8" stroke-width="14" stroke-linecap="round" stroke-opacity=".57" stroke-dasharray="110 360"/>
+<circle cx="179" cy="170" r="123" pathLength="360" transform="rotate(-85 179 170)" fill="none" stroke="#8edbc8" stroke-width="14" stroke-linecap="round" class="progress" stroke-dasharray="4.2653 360"/>
+<g transform="translate(0 80)">
+ <circle cx="376" r="8" fill="#8edbc8"/>
+ <text x="410" y="10" font-size="30" font-weight="500">Easy</text>
+ <text x="682" y="11" text-anchor="end" font-size="32" font-weight="600">38</text>
+ <text x="695" y="9" class="secondary">/</text>
+ <text x="789" y="9" text-anchor="end" class="secondary">980</text>
+</g>
+<circle cx="179" cy="170" r="123" pathLength="360" transform="rotate(35 179 170)" fill="none" stroke="#edc891" stroke-width="14" stroke-linecap="round" stroke-opacity=".57" stroke-dasharray="110 360"/>
+<circle cx="179" cy="170" r="123" pathLength="360" transform="rotate(35 179 170)" fill="none" stroke="#edc891" stroke-width="14" stroke-linecap="round" class="progress" stroke-dasharray="0.3562 360"/>
+<g transform="translate(0 170)">
+ <circle cx="376" r="8" fill="#edc891"/>
+ <text x="410" y="10" font-size="30" font-weight="500">Medium</text>
+ <text x="682" y="11" text-anchor="end" font-size="32" font-weight="600">7</text>
+ <text x="695" y="9" class="secondary">/</text>
+ <text x="789" y="9" text-anchor="end" class="secondary">2162</text>
+</g>
+<circle cx="179" cy="170" r="123" pathLength="360" transform="rotate(155 179 170)" fill="none" stroke="#e9a1ae" stroke-width="14" stroke-linecap="round" stroke-opacity=".57" stroke-dasharray="110 360"/>
+<g transform="translate(0 260)">
+ <circle cx="376" r="8" fill="#e9a1ae"/>
+ <text x="410" y="10" font-size="30" font-weight="500">Hard</text>
+ <text x="682" y="11" text-anchor="end" font-size="32" font-weight="600">0</text>
+ <text x="695" y="9" class="secondary">/</text>
+ <text x="789" y="9" text-anchor="end" class="secondary">1000</text>
+</g>
+</svg>
