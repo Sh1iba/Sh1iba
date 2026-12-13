@@ -1,4 +1,4 @@
-name: LeetCode Rewind 2026
+name: LeetCode stats
 
 on:
   schedule:
@@ -19,7 +19,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install Pillow==11.3.0 qrcode==8.2
       - run: python .github/scripts/generate_rewind.py
       - name: Publish changed card
         run: |
@@ -29,7 +28,7 @@ jobs:
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Update LeetCode Rewind 2026'
+          git commit -m 'Update LeetCode stats'
           git push
       - name: Refresh dev quote daily or on manual runs
         if: '${{ !cancelled() }}'

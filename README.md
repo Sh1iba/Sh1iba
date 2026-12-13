@@ -69,8 +69,8 @@ I am currently studying at the National Research Nuclear University MEPhI.
 ### 🧩 LeetCode
 
 <p align="left">
-  <a href="https://leetcode.com/rewind/2026/?source=zafar_ibrogimov&utm_source=rewind_26_share">
-    <img src=".github/assets/leetcode_rewind.svg" width="420" alt="LeetCode Rewind 2026" />
+  <a href="https://leetcode.com/u/zafar_ibrogimov/">
+    <img src=".github/assets/leetcode_rewind.svg" width="420" alt="LeetCode — all-time solved problems by difficulty" />
   </a>
 </p>
 
