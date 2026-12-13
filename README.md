@@ -70,7 +70,7 @@ I am currently studying at the National Research Nuclear University MEPhI.
 
 <p align="left">
   <a href="https://leetcode.com/u/zafar_ibrogimov/">
-    <img src=".github/assets/leetcode_rewind.svg" width="420" alt="LeetCode — all-time solved problems by difficulty" />
+    <img src=".github/assets/leetcode_rewind.svg?v=8a966277afb8" width="420" alt="LeetCode — all-time solved problems by difficulty" />
   </a>
 </p>
 
@@ -79,7 +79,7 @@ I am currently studying at the National Research Nuclear University MEPhI.
 ### 🌀 Random Dev Quote
 
 <p align="center">
-  <img src=".github/assets/dev_quote.svg" alt="Random dev quote" />
+  <img src=".github/assets/dev_quote.svg?v=7c6be4dc6cf4" alt="Random dev quote" />
 </p>
 
 ---
