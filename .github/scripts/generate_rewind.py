@@ -1,23 +1,15 @@
 """Generate a self-contained profile card from public LeetCode data."""
-import base64
-from xml.sax.saxutils import escape
-import qrcode
-import io
 import json
-from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
-from PIL import Image, ImageOps
 
 OUTPUT = Path(__file__).resolve().parents[1] / "assets/leetcode_rewind.svg"
 QUERY = """
-query Rewind {
+query ProfileStats {
+  allQuestionsCount { difficulty count }
   matchedUser(username: "zafar_ibrogimov") {
-    profile { userAvatar ranking }
-    languageProblemCount { languageName problemsSolved }
-    userCalendar(year: 2026) { submissionCalendar }
     submitStatsGlobal { acSubmissionNum { difficulty count } }
   }
 }
@@ -33,38 +25,7 @@ def fetch():
         payload = json.load(response)
     if payload.get("errors"):
         raise ValueError(payload["errors"])
-    return payload["data"]["matchedUser"]
-
-
-def stats(user):
-    calendar = json.loads(user["userCalendar"]["submissionCalendar"])
-    days = set()
-    submissions = 0
-    for timestamp, count in calendar.items():
-        day = datetime.fromtimestamp(int(timestamp), timezone.utc).date()
-        if type(count) is not int or count < 0:
-            raise ValueError("Invalid calendar")
-        if day.year == 2026 and count:
-            days.add(day)
-            submissions += count
-    solved = {row["difficulty"]: row["count"]
-              for row in user["submitStatsGlobal"]["acSubmissionNum"]}
-    if (any(type(n) is not int or n < 0 for n in solved.values())
-            or solved["All"] != sum(solved[k] for k in ("Easy", "Medium", "Hard"))
-            or not days or not solved["All"]):
-        raise ValueError("Incomplete statistics for this profile")
-    return submissions, days, solved
-
-
-def avatar(url):
-    if not url.startswith("https://assets.leetcode.com/"):
-        raise ValueError("Unexpected avatar host")
-    with urlopen(Request(url, headers={"User-Agent": "Mozilla/5.0", "Referer": "https://leetcode.com/"}), timeout=30) as response:
-        photo = Image.open(io.BytesIO(response.read(5_000_000)))
-        thumbnail = ImageOps.fit(photo.convert("RGB"), (64, 64))
-    buffer = io.BytesIO()
-    thumbnail.save(buffer, "PNG")
-    return base64.b64encode(buffer.getvalue()).decode()
+    return payload["data"]
 
 
 # Five-bit rows, seven pixels high. Paths keep the lettering portable.
@@ -94,110 +55,64 @@ def label(x, y, value, scale, color="#e1e9f2"):
     return f'<path fill="{color}" d="{"".join(path)}"/>'
 
 
-def render(user):
-    total, days, solved = stats(user)
-    photo = avatar(user["profile"]["userAvatar"])
-    language = max(user["languageProblemCount"], key=lambda item: item["problemsSolved"])
-    longest = run = 0
-    previous = None
-    for day in sorted(days):
-        run = run + 1 if previous and (day - previous).days == 1 else 1
-        longest = max(longest, run)
-        previous = day
+LEVELS = {"Easy": "#69dfbd", "Medium": "#ffcb68", "Hard": "#ff818b"}
 
-    qr = qrcode.QRCode(box_size=1, border=4)
-    qr.add_data("https://leetcode.com/rewind/2026/?source=zafar_ibrogimov")
-    matrix = qr.get_matrix()
-    modules = "".join(f"M{x} {y}h1v1h-1Z" for y, row in enumerate(matrix)
-                      for x, filled in enumerate(row) if filled)
-    now = datetime.now(timezone.utc).date()
-    elapsed = min(365, max(0, (now - date(2026, 1, 1)).days))
-    moonlight = "#aec3dc"
-    parts = [f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
- width="900" height="1100" viewBox="0 0 900 1100" role="img">
-<title>Sh1iba — LeetCode Rewind 2026</title>
-<desc>2026 UTC: {total} submissions on {len(days)} days. All time: {solved['All']} solved.</desc>
+
+def counts(rows):
+    result = {row["difficulty"]: row["count"] for row in rows}
+    if (any(type(n) is not int or n < 0 for n in result.values())
+            or result["All"] != sum(result[level] for level in LEVELS)):
+        raise ValueError("Inconsistent LeetCode counts")
+    return result
+
+
+def render(data):
+    solved = counts(data["matchedUser"]["submitStatsGlobal"]["acSubmissionNum"])
+    available = counts(data["allQuestionsCount"])
+    if any(not 0 < available[k] or solved[k] > available[k] for k in LEVELS):
+        raise ValueError("Invalid problem totals")
+    total = solved["All"]
+    parts = [f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img">
+<title>zafar_ibrogimov — LeetCode, all time</title>
+<desc>{total} solved out of {available['All']}. Easy {solved['Easy']}, Medium {solved['Medium']}, Hard {solved['Hard']}.</desc>
 <defs>
- <radialGradient id="sky" cx="100%" cy="0%" r="118%">
-  <stop stop-color="#6884aa"/><stop offset=".54" stop-color="#213152"/><stop offset="1" stop-color="#0c101d"/>
+ <radialGradient id="sky" cx="100%" cy="0%" r="115%">
+  <stop stop-color="#456085"/><stop offset=".54" stop-color="#213152"/><stop offset="1" stop-color="#0c101d"/>
  </radialGradient>
- <pattern id="grid" width="106" height="87" patternUnits="userSpaceOnUse">
- <path d="M106 0H0V87" fill="none" stroke="#88a2c2" stroke-opacity=".14" stroke-width="2"/></pattern>
  <pattern id="crt" width="5" height="5" patternUnits="userSpaceOnUse">
- <path stroke="#000" stroke-opacity=".12" d="M0 4H5"/></pattern>
- <pattern id="blocks" width="14" height="22" patternUnits="userSpaceOnUse">
- <rect width="4" height="22" fill="#1a2948"/></pattern>
- <clipPath id="face"><circle cx="124" cy="174" r="47"/></clipPath>
- <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
- <feGaussianBlur stdDeviation="7"/></filter>
+  <path stroke="#000" stroke-opacity=".12" d="M0 4H5"/>
+ </pattern>
 </defs>
 <style>
-text {{font-family:Menlo,Consolas,monospace;font-size:24px;fill:#ffffff}}
-.muted {{fill:#aec3dc;font-size:21px}}
-.value {{font-size:30px;font-weight:bold}}
-@keyframes load {{from {{transform:scaleX(0)}} to {{transform:scaleX(1)}}}}
-@media (prefers-reduced-motion:no-preference) {{.bar {{animation:load 1.6s steps(40) both}}}}
+text {{font:26px monospace;fill:#aec3dc}}
+@keyframes reveal {{from {{stroke-dashoffset: 101}} to {{stroke-dashoffset: 0}}}}
+@media (prefers-reduced-motion:no-preference) {{.arc {{animation:reveal 1.2s ease-out}}}}
 </style>
-<rect width="900" height="1100" fill="url(#sky)"/>
-<text x="36" y="58" style="font-size:29px"><tspan fill="#aec3dc">$</tspan> cat rewind.json</text>
-<rect x="28" y="86" width="844" height="877" stroke="#9bb4d0" stroke-width="6" fill="none" filter="url(#glow)" opacity=".31"/>
-<rect x="28" y="86" width="844" height="877" stroke="#88a2c2" stroke-width="3" fill="url(#grid)"/>
-<circle cx="124" cy="174" r="51" fill="{moonlight}"/>
-<image x="77" y="127" width="94" height="94" clip-path="url(#face)" style="image-rendering:pixelated" xlink:href="data:image/png;base64,{photo}"/>
-""", label(205, 146, "SH1IBA", 5), label(205, 194, "PLAYER 1 . 2026", 2, moonlight)]
-    for x, title, number in [(68, "DAYS", len(days)), (275, "SUBMITS", total)]:
-        parts.append(label(x, 252, title, 2, "#aec3dc"))
-        digits = label(x, 286, number, min(8, 86 // len(str(number))))
-        parts.extend([f'<g filter="url(#glow)" opacity=".25">{digits}</g>', digits])
-    parts.append('<text x="832" y="268" text-anchor="end" class="muted">2026 / UTC</text>')
-    parts.append(label(68, 367, f"ALL TIME / {solved['All']} SOLVED", 2, moonlight))
-    for i, (name, color) in enumerate(zip(("Easy", "Medium", "Hard"), ("#69dfbd", "#ffcb68", "#ff818b"))):
-        y = 404 + i * 49
-        count = solved[name]
-        width = round(546 * count / solved["All"], 2)
-        parts.append(f"""<text x="68" y="{y+19}">{name}</text>
-<g transform="translate(204 {y})">
-<rect class="bar" width="{width}" height="21" fill="{color}"/>
-<rect width="546" height="21" fill="url(#blocks)"/></g>
-<text x="832" y="{y+19}" text-anchor="end">{count}</text>""")
-
-    cells = [
-        ("Best streak '26", f"{longest}d", "041416373f1e"),
-        ("Months '26", len({day.month for day in days}), "123f213f213f"),
-        ("Last day '26", max(days).strftime("%m/%d"), "1e212529211e"),
-        ("Global rank", user["profile"]["ranking"], "3f331e0c0c1e"),
-        ("Languages", len(user["languageProblemCount"]), "1e121e121e1e"),
-        ("Top language", language["languageName"], "001221211200"),
-    ]
-    for i, (title, value, icon) in enumerate(cells):
-        x, y = 68 + i % 3 * 259, 552 + i // 3 * 124
-        pixels = "".join(f"M{col} {row}h1v1h-1Z" for row, bits in enumerate(bytes.fromhex(icon))
-                         for col in range(6) if bits & (32 >> col))
-        size = min(30, 270 // len(str(value)))
-        parts.append(f"""<g transform="translate({x} {y})">
-<rect width="246" height="110" fill="#1a2948e6" stroke="#5a759b" stroke-width="2"/>
-<text x="18" y="36" class="muted">{title}</text>
-<path transform="translate(20 62) scale(3)" fill="{moonlight}" d="{pixels}"/>
-<text x="53" y="82" class="value" style="font-size:{size}px">{escape(str(value))}</text></g>""")
-
-    parts.append(f"""<text x="216" y="861" class="value">2026</text>
-<g transform="translate(312 838)">
-<rect width="182" height="22" fill="#31476c"/>
-<rect class="bar" width="{182*(elapsed*100//365)/100:.2f}" height="22" fill="{moonlight}"/>
-<rect width="182" height="22" fill="url(#blocks)"/></g>
-<text x="510" y="861" class="value">{elapsed*100//365}%</text>
-<text x="216" y="901" class="muted">Scan for your LeetCode Rewind 2026</text>
-<rect x="28" y="979" width="844" height="111" stroke="#456085" fill="none" stroke-width="2"/>
-<path fill="#aec3dc" d="M62 1010l14-10v20zM76 1010l14-10v20z"/>
-{label(62, 1028, 26, 4, '#aec3dc')}
-<text x="132" y="1024" class="value">Rewind 2026</text>
-<text x="132" y="1062" class="muted">Your Top List Over the Year</text>
-<text x="818" y="1045" style="fill:#aec3dc">↗</text>
-<rect width="900" height="1100" fill="url(#crt)"/>
-<rect x="68" y="807" width="130" height="130" fill="white" stroke="{moonlight}" stroke-width="3"/>
-<path transform="translate(68 807) scale({130/len(matrix)})" shape-rendering="crispEdges" d="{modules}"/>
-</svg>\n""")
-    return "".join(parts)
+<rect x="2" y="2" width="836" height="336" rx="22" fill="url(#sky)" stroke="#6884aa" stroke-width="3"/>
+<circle cx="168" cy="170" r="127" fill="none" stroke="#31476c" stroke-width="16"/>
+"""]
+    offset = 0
+    for i, (name, color) in enumerate(LEVELS.items()):
+        n = solved[name]
+        y = 52 + i * 95
+        if n:
+            portion = 100 * n / total
+            length = portion - min(1.2, portion / 5)
+            parts.append(f'<circle class="arc" cx="168" cy="170" r="127" pathLength="100" '
+                         f'transform="rotate({offset * 3.6 - 90:.3f} 168 170)" fill="none" '
+                         f'stroke="{color}" stroke-width="16" stroke-dasharray="{length:.4f} 101"/>')
+            offset += portion
+        parts.extend([label(354, y, name, 4, color),
+                      f'<text x="796" y="{y+25}" text-anchor="end">'
+                      f'<tspan fill="white" font-weight="bold">{n}</tspan> / {available[name]}</text>',
+                      f'<rect x="354" y="{y+46}" width="442" height="10" rx="5" fill="#456085"/>',
+                      f'<rect x="354" y="{y+46}" width="{442*n/available[name]:.3f}" height="10" rx="3" fill="{color}"/>'])
+    scale = min(9, 28 // len(str(total)))
+    parts.extend([label(168 - (6*len(str(total))-1)*scale//2, 101, total, scale),
+                  f'<text x="168" y="201" text-anchor="middle">/ {available["All"]}</text>',
+                  label(116, 225, "Solved", 3, "#aec3dc"),
+                  '<rect width="840" height="340" rx="22" fill="url(#crt)"/></svg>'])
+    return "\n".join(parts) + "\n"
 
 
 if __name__ == "__main__":
