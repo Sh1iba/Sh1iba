@@ -19,29 +19,25 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python .github/scripts/generate_rewind.py
-      - name: Publish changed card
+      - name: Refresh LeetCode
+        id: stats
+        continue-on-error: true
+        run: python .github/scripts/generate_rewind.py
+      - name: Refresh quote once per Moscow calendar day
+        id: quote
+        continue-on-error: true
+        run: python .github/scripts/generate_quote.py
+      - name: Publish changed images and their README versions
         run: |
-          git add .github/assets/leetcode_rewind.svg
+          python .github/scripts/version_images.py
+          git add README.md ".github/assets/leetcode_rewind*.svg" ".github/assets/dev_quote*.svg"
           if git diff --cached --quiet; then
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Update LeetCode stats'
+          git commit -m 'Refresh profile cards'
           git push
-      - name: Refresh dev quote daily or on manual runs
-        if: '${{ !cancelled() }}'
-        run: |
-          if [[ "$GITHUB_EVENT_NAME" == schedule && "$(date -u +%H)" -ge 6 ]]; then
-            exit 0
-          fi
-          python .github/scripts/generate_quote.py
-          git add .github/assets/dev_quote.svg
-          if git diff --cached --quiet -- .github/assets/dev_quote.svg; then
-            exit 0
-          fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh dev quote' -- .github/assets/dev_quote.svg
-          git push
+      - name: Report failed refreshes
+        if: steps.stats.outcome == 'failure' || steps.quote.outcome == 'failure'
+        run: exit 1
