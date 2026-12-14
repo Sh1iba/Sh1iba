@@ -79,7 +79,7 @@ I am currently studying at the National Research Nuclear University MEPhI.
 ### 🌀 Random Dev Quote
 
 <p align="center">
-  <img src=".github/assets/dev_quote-7c6be4dc6cf4.svg" alt="Random dev quote" />
+  <img src=".github/assets/dev_quote-ed2b4bcfba3e.svg" alt="Random dev quote" />
 </p>
 
 ---
