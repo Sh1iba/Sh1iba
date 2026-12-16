@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" role="img">
 <title>zafar_ibrogimov — LeetCode, all time</title>
-<desc>45 solved out of 4142. Easy 38, Medium 7, Hard 0.</desc>
+<desc>50 solved out of 4143. Easy 43, Medium 7, Hard 0.</desc>
 <defs>
  <radialGradient id="sky" cx="92%" cy="0%" r="110%">
   <stop stop-color="#293e60"/><stop offset=".6" stop-color="#17253d"/><stop offset="1" stop-color="#101a2d"/>
@@ -17,16 +17,16 @@ text {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;f
 </style>
 <rect x="1" y="1" width="838" height="338" rx="36" fill="url(#sky)" stroke="url(#edge)" stroke-width="2"/>
 <g text-anchor="middle">
- <text x="179" y="167" font-size="76" font-weight="600">45</text>
+ <text x="179" y="167" font-size="76" font-weight="600">50</text>
  <text x="179" y="214" class="secondary">Solved</text>
 </g>
 <path d="M367 125H788M367 215H788" stroke="#afc0d8" stroke-opacity=".16" stroke-width="1.5"/>
 <circle cx="179" cy="170" r="123" pathLength="360" transform="rotate(-85 179 170)" fill="none" stroke="#8edbc8" stroke-width="14" stroke-linecap="round" stroke-opacity=".57" stroke-dasharray="110 360"/>
-<circle cx="179" cy="170" r="123" pathLength="360" transform="rotate(-85 179 170)" fill="none" stroke="#8edbc8" stroke-width="14" stroke-linecap="round" class="progress" stroke-dasharray="4.2653 360"/>
+<circle cx="179" cy="170" r="123" pathLength="360" transform="rotate(-85 179 170)" fill="none" stroke="#8edbc8" stroke-width="14" stroke-linecap="round" class="progress" stroke-dasharray="4.8265 360"/>
 <g transform="translate(0 80)">
  <circle cx="376" r="8" fill="#8edbc8"/>
  <text x="410" y="10" font-size="30" font-weight="500">Easy</text>
- <text x="682" y="11" text-anchor="end" font-size="32" font-weight="600">38</text>
+ <text x="682" y="11" text-anchor="end" font-size="32" font-weight="600">43</text>
  <text x="695" y="9" class="secondary">/</text>
  <text x="789" y="9" text-anchor="end" class="secondary">980</text>
 </g>
@@ -45,6 +45,6 @@ text {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;f
  <text x="410" y="10" font-size="30" font-weight="500">Hard</text>
  <text x="682" y="11" text-anchor="end" font-size="32" font-weight="600">0</text>
  <text x="695" y="9" class="secondary">/</text>
- <text x="789" y="9" text-anchor="end" class="secondary">1000</text>
+ <text x="789" y="9" text-anchor="end" class="secondary">1001</text>
 </g>
 </svg>
