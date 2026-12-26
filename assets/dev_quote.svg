@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="208" viewBox="0 0 600 208" style="font:19px monospace">
+  <rect width="100%" height="100%" rx="10" fill="#151515" />
+  <text x="12" y="50" fill="#79ff97" style="font-size:28px">“</text>
+  <text x="36" y="49" fill="#bcbcbc">The computing scientist’s main challenge is not</text>
+  <text x="36" y="81" fill="#bcbcbc">to get confused by the complexities of his own</text>
+  <text x="36" y="113" fill="#bcbcbc">making.</text>
+  <text text-anchor="end" x="572" y="168" fill="white">- Edsger W. Dijkstra</text>
+</svg>
